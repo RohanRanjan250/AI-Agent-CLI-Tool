@@ -1,0 +1,386 @@
+/* General Styling */
+:root {
+    --primary-blue: #007bff; /* Scaler's primary blue */
+    --gradient-top: #00bcd4; /* Cyan/Turquoise */
+    --gradient-middle: #0a2351; /* Deep Blue */
+    --gradient-bottom: #add8e6; /* Light Blue */
+    --text-black: #1a1a1a;
+    --text-white: #ffffff;
+    --card-bg: #ffffff;
+    --sparkle-green: #38b2ac; /* A nice greenish color for sparkle */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* Header */
+.header {
+    background-color: var(--text-white);
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-black);
+    display: flex;
+    align-items: center;
+}
+
+.logo .blue-icon {
+    color: var(--primary-blue);
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem; /* Increased gap for better spacing */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-blue);
+}
+
+.callback-button {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.callback-button:hover {
+    background-color: #0056b3;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(180deg, var(--gradient-top) 0%, var(--gradient-middle) 50%, var(--gradient-bottom) 100%);
+    color: var(--text-white);
+    padding: 6rem 1rem 12rem; /* Increased bottom padding to make space for cards */
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Ensures cards don't overflow visually */
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-small-text {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.hero-title {
+    font-size: 4rem; /* Huge Title */
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.hero-subtitle strong {
+    font-weight: 700;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    text-decoration: none; /* In case anchor tags are used */
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    border: 2px solid var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: var(--text-white);
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #0056b3;
+    border-color: #0056b3;
+}
+
+.hero-cohort-text {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 1rem;
+}
+
+/* Info Cards */
+.info-cards-wrapper {
+    position: relative;
+    margin-top: -8rem; /* Overlap the hero section */
+    z-index: 20;
+    padding: 0 2rem;
+}
+
+.info-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px; /* Limit width */
+    margin: 0 auto;
+}
+
+.info-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    color: var(--text-black);
+}
+
+.sparkle-icon {
+    background-color: #e0f2f7; /* Light blue/greenish background for sparkle */
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.sparkle-icon i {
+    color: var(--sparkle-green); /* Green sparkle */
+    font-size: 1.8rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--text-black);
+    color: var(--text-white);
+    padding: 1.2rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+    margin-top: auto; /* Pushes footer to bottom */
+}
+
+.footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-links {
+        gap: 1.5rem;
+    }
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .info-cards-container {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    .info-card {
+        min-width: unset;
+        width: 45%; /* Two cards per row */
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+    .hero-section {
+        padding: 4rem 1rem 10rem;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .btn {
+        width: 80%;
+        margin: 0 auto;
+    }
+    .info-cards-wrapper {
+        margin-top: -6rem;
+        padding: 0 1rem;
+    }
+    .info-cards-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .info-card {
+        width: 90%; /* One card per row */
+        max-width: 400px;
+    }
+    .footer {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem;
+    }
+    .logo {
+        font-size: 1.3rem;
+    }
+    .logo .blue-icon {
+        font-size: 1.5rem;
+    }
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+    .callback-button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+    .hero-section {
+        padding: 3rem 0.5rem 8rem;
+    }
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+    .hero-buttons {
+        width: 100%;
+    }
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        width: 95%;
+    }
+    .info-cards-wrapper {
+        margin-top: -4rem;
+    }
+    .info-card {
+        padding: 1.5rem;
+    }
+    .info-card h3 {
+        font-size: 1.1rem;
+    }
+    .sparkle-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .sparkle-icon i {
+        font-size: 1.5rem;
+    }
+    .footer {
+        font-size: 0.8rem;
+    }
+}
